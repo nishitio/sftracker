@@ -56,10 +56,10 @@ export async function middleware(req: NextRequest) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
-  // If not authorized, send to login for protected pages, preserving callback URL
+  // If not authorized, redirect to unauthorized page
   const url = req.nextUrl.clone();
-  url.pathname = '/login';
-  url.searchParams.set('callbackUrl', req.nextUrl.pathname + req.nextUrl.search);
+  url.pathname = '/unauthorized';
+  url.searchParams.set('from', req.nextUrl.pathname + req.nextUrl.search);
   return NextResponse.redirect(url);
 }
 
