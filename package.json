@@ -1,0 +1,23 @@
+{
+  "name": "deployment-readiness",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vercel dev --yes",
+    "build": "echo \"No build step required for API-only deployment\"",
+    "start": "node -e \"console.log('No server to start; use npm run dev')\"",
+    "seed": "node scripts/seed.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "echo 'No unit tests yet'",
+    "test:integration": "echo 'No integration tests yet'",
+    "lint": "echo 'No linting configured'",
+    "typecheck": "echo 'No typechecking configured'"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
