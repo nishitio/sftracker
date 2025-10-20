@@ -1,0 +1,66 @@
+<%- include('../partials/header') %>
+<a class="link" href="/admin">← Back</a>
+<h1>Review Submission</h1>
+<section class="card">
+  <h3>Video</h3>
+  <p><strong>Filename:</strong> <%= submission.filename %></p>
+  <p><strong>MIME:</strong> <%= submission.mimeType %></p>
+  <p><strong>Size:</strong> <%= submission.size %> bytes</p>
+  <p><strong>Duration:</strong> <%= submission.durationSeconds || '-' %> sec</p>
+  <p><strong>Status:</strong> <span class="status <%= submission.status %>"><%= submission.status %></span></p>
+  <p><strong>Upload Progress:</strong> <% if (submission.upload) { %>
+    <progress value="<%= submission.upload.progress %>" max="100"></progress> <%= submission.upload.progress %>%
+  <% } else { %> - <% } %>
+  </p>
+</section>
+<section class="card">
+  <h3>Script</h3>
+  <% if (script) { %>
+    <p><strong>Title:</strong> <%= script.title %></p>
+    <pre class="script"><%= script.content %></pre>
+  <% } else { %>
+    <em>Missing script</em>
+  <% } %>
+</section>
+<section class="card">
+  <h3>Actions</h3>
+  <form method="post" action="/admin/submissions/<%= submission.id %>/status" class="inline">
+    <select name="status">
+      <option value="submitted" <%= submission.status==='submitted'?'selected':'' %>>Submitted</option>
+      <option value="changes_requested" <%= submission.status==='changes_requested'?'selected':'' %>>Request changes</option>
+      <option value="approved" <%= submission.status==='approved'?'selected':'' %>>Approve</option>
+      <option value="rejected" <%= submission.status==='rejected'?'selected':'' %>>Reject</option>
+    </select>
+    <button class="button" type="submit">Update Status</button>
+  </form>
+</section>
+<section class="card">
+  <h3>Comments</h3>
+  <ul class="comments">
+    <% (submission.comments || []).forEach(c => { %>
+      <li>
+        <div class="comment-header">
+          <strong><%= c.authorId %></strong> <small><%= new Date(c.createdAt).toLocaleString() %></small>
+        </div>
+        <div class="comment-body"><%= c.body %></div>
+      </li>
+    <% }) %>
+  </ul>
+  <form method="post" action="/admin/submissions/<%= submission.id %>/comment" class="stack">
+    <label>Add comment
+      <textarea name="body" rows="3" required></textarea>
+    </label>
+    <button class="button" type="submit">Post Comment</button>
+  </form>
+</section>
+<section class="card">
+  <h3>Audit Log</h3>
+  <ul>
+    <% (submission.audit || []).forEach(a => { %>
+      <li>
+        <code><%= a.type %></code> — <small><%= new Date(a.createdAt).toLocaleString() %></small>
+      </li>
+    <% }) %>
+  </ul>
+</section>
+<%- include('../partials/footer') %>

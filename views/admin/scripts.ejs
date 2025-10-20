@@ -1,0 +1,26 @@
+<%- include('../partials/header') %>
+<a class="link" href="/admin">← Back</a>
+<h1>Script Review</h1>
+<table>
+  <thead><tr><th>Title</th><th>Influencer</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% scripts.forEach(s => { %>
+      <tr>
+        <td><%= s.title %></td>
+        <td><%= s.influencerId %></td>
+        <td><span class="status <%= s.status %>"><%= s.status %></span></td>
+        <td>
+          <form method="post" action="/admin/scripts/<%= s.id %>/status" class="inline">
+            <select name="status">
+              <option value="submitted" <%= s.status==='submitted'?'selected':'' %>>Submitted</option>
+              <option value="approved" <%= s.status==='approved'?'selected':'' %>>Approved</option>
+              <option value="rejected" <%= s.status==='rejected'?'selected':'' %>>Rejected</option>
+            </select>
+            <button class="button small" type="submit">Update</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

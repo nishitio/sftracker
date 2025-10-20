@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Video Workflow</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container flex">
+      <div>
+        <a href="/" class="brand">Video Workflow</a>
+      </div>
+      <nav class="nav">
+        <a href="/influencer">Influencer</a>
+        <a href="/admin?as=admin1">Admin</a>
+      </nav>
+      <div class="user">
+        <span>Signed in as <strong><%= (currentUser && currentUser.name) || 'Guest' %></strong> (<%= (currentUser && currentUser.role) || 'unknown' %>)</span>
+        <% if (currentUser && currentUser.role !== 'admin') { %>
+          <a class="link" href="/?as=admin1">Switch to Admin</a>
+        <% } else { %>
+          <a class="link" href="/?as=influencer1">Switch to Influencer</a>
+        <% } %>
+      </div>
+    </div>
+  </header>
+  <main class="container">

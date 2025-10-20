@@ -1,0 +1,13 @@
+<%- include('../partials/header') %>
+<h1>New Script</h1>
+<form method="post" action="/influencer/scripts" class="stack">
+  <label>Title
+    <input type="text" name="title" required />
+  </label>
+  <label>Content
+    <textarea name="content" rows="6" required></textarea>
+  </label>
+  <p class="hint">Submitting will send for admin review. Once approved, you can upload the video.</p>
+  <button class="button" type="submit">Submit Script for Approval</button>
+</form>
+<%- include('../partials/footer') %>

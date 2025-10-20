@@ -1,0 +1,46 @@
+<%- include('../partials/header') %>
+<h1>Influencer Dashboard</h1>
+<section>
+  <h2>Your Scripts</h2>
+  <a class="button" href="/influencer/scripts/new">Create New Script</a>
+  <table>
+    <thead><tr><th>Title</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      <% scripts.forEach(s => { %>
+        <tr>
+          <td><a href="/influencer/scripts/<%= s.id %>"><%= s.title %></a></td>
+          <td><span class="status <%= s.status %>"><%= s.status %></span></td>
+          <td>
+            <a class="link" href="/influencer/scripts/<%= s.id %>">View</a>
+            <% if (s.status === 'approved') { %>
+              | <a class="link" href="/influencer/scripts/<%= s.id %>/upload">Upload Video</a>
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<section>
+  <h2>Your Video Submissions</h2>
+  <table>
+    <thead><tr><th>File</th><th>Script</th><th>Status</th><th>Progress</th></tr></thead>
+    <tbody>
+      <% submissions.forEach(v => { %>
+        <tr>
+          <td><%= v.filename || '-' %></td>
+          <td><a href="/influencer/scripts/<%= v.scriptId %>">View Script</a></td>
+          <td><span class="status <%= v.status %>"><%= v.status %></span></td>
+          <td>
+            <% if (v.upload) { %>
+              <progress value="<%= v.upload.progress %>" max="100"></progress> <%= v.upload.progress %>%
+            <% } else { %>
+              -
+            <% } %>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+<%- include('../partials/footer') %>

@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<h1>Admin Review</h1>
+<p><a class="button" href="/admin/scripts">Review Scripts</a></p>
+<section>
+  <h2>Pending Submissions</h2>
+  <%- include('./submissions-table', { items: pending }) %>
+</section>
+<section>
+  <h2>Changes Requested</h2>
+  <%- include('./submissions-table', { items: changesRequested }) %>
+</section>
+<section>
+  <h2>Approved</h2>
+  <%- include('./submissions-table', { items: approved }) %>
+</section>
+<section>
+  <h2>Rejected</h2>
+  <%- include('./submissions-table', { items: rejected }) %>
+</section>
+<%- include('../partials/footer') %>
