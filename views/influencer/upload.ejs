@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<a class="link" href="/influencer/scripts/<%= script.id %>">← Back to Script</a>
+<h1>Upload Video for: <%= script.title %></h1>
+
+<% if (!canUpload) { %>
+  <div class="alert">
+    Upload blocked: This script is not approved yet. Please wait for admin approval before uploading your video.
+  </div>
+<% } else { %>
+  <form id="upload-form" class="stack" onsubmit="return false;">
+    <label>Choose video file
+      <input type="file" id="file-input" accept="video/*" required />
+    </label>
+    <label>Duration (seconds, optional)
+      <input type="number" id="duration-input" min="0" step="1" />
+    </label>
+    <button class="button" id="start-upload">Start Upload</button>
+  </form>
+  <div id="upload-status" class="hidden">
+    <p>Uploading: <span id="upload-filename"></span></p>
+    <progress id="upload-progress" value="0" max="100"></progress>
+    <span id="upload-progress-text">0%</span>
+  </div>
+  <script>
+    window.UPLOAD_SCRIPT_ID = "<%= script.id %>";
+  </script>
+<% } %>
+<%- include('../partials/footer') %>

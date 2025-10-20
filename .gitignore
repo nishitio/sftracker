@@ -1,0 +1,15 @@
+# Node
+node_modules/
+.nyc_output/
+coverage/
+.tmp/
+.DS_Store
+.env
+*.log
+logs/
+# Data
+/data/*.log
+/data/db.json
+/data/db.json.backup
+# OS
+Thumbs.db

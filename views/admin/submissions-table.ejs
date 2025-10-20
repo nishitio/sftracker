@@ -1,0 +1,17 @@
+<table>
+  <thead><tr><th>File</th><th>Script</th><th>Influencer</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    <% if (!items || !items.length) { %>
+      <tr><td colspan="5"><em>No items</em></td></tr>
+    <% } %>
+    <% (items || []).forEach(v => { %>
+      <tr>
+        <td><%= v.filename %></td>
+        <td><a href="/admin/submissions/<%= v.id %>">Review</a></td>
+        <td><%= v.influencerId %></td>
+        <td><span class="status <%= v.status %>"><%= v.status %></span></td>
+        <td><a class="button small" href="/admin/submissions/<%= v.id %>">Open</a></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
