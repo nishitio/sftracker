@@ -1,0 +1,44 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+logs/
+
+# Environment
+.env
+.env.*
+
+# Node.js
+node_modules/
+.npm/
+.pnpm-store/
+yarn.lock
+package-lock.json
+pnpm-lock.yaml
+
+# Build outputs
+dist/
+build/
+.out/
+.next/
+.nuxt/
+.vercel/
+
+# Cache
+.cache/
+.parcel-cache/
+.turbo/
+coverage/
+
+# Editors/IDE
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Others
+*.swp
+*.swo
